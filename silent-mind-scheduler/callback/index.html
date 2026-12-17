@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connecting your TikTok account — Silent Mind Scheduler</title></head>
+<body style="font-family:system-ui,sans-serif;background:#0f0f14;color:#f2f2f5;text-align:center;padding:60px 20px">
+<h1>Silent Mind Scheduler</h1><p id="m">Connecting your TikTok account…</p>
+<script>
+const q=new URLSearchParams(location.search);
+const m=document.getElementById('m');
+if(q.get('error')){m.textContent='TikTok sign-in was not completed: '+(q.get('error_description')||q.get('error'));}
+else if(!q.get('code')){m.textContent='No authorization code received. Please start again from the Silent Mind Scheduler page.';}
+else{
+ fetch('https://app.hamzaalibasra.com/api/oauth/exchange',{method:'POST',
+  headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({code:q.get('code'),state:q.get('state')})})
+ .then(r=>r.json()).then(d=>{
+   if(d.session_token){m.textContent='Connected ✓ Opening your scheduling screen…';
+     location.href=d.dashboard+'#token='+d.session_token;}
+   else m.textContent='Connection failed: '+(d.error||'unknown error');})
+ .catch(()=>{m.textContent='Connection failed: could not reach the scheduler server.';});
+}
+</script></body></html>
