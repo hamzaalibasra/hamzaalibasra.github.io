@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Hana Authorize — Hamza Ali Basra</title></head>
+<body style="font-family:system-ui,sans-serif;background:#0f0f14;color:#f2f2f5;text-align:center;padding:60px 20px">
+<h1>Hana Authorize</h1><p id="m">Check kar rahe hain…</p>
+<textarea id="t" readonly style="display:none;width:100%;max-width:640px;height:110px;margin:16px auto"></textarea>
+<br><button id="c" style="display:none;padding:12px 28px;font-size:16px">Copy karo</button>
+<script>
+const h=new URLSearchParams(location.hash.slice(1));
+const m=document.getElementById('m'),t=document.getElementById('t'),c=document.getElementById('c');
+if(h.get('error')){m.textContent='Authorize nahi hua: '+(h.get('error_description')||h.get('error'));}
+else if(!h.get('access_token')){m.textContent='Token nahi mila. Authorize link dobara kholo.';}
+else{m.textContent='Ho gaya Hamza ✓ Neeche wala token copy karke mehfooz setup page par paste karo. Chat me mat bhejna.';
+t.value=h.get('access_token');t.style.display='block';c.style.display='inline-block';
+c.onclick=()=>{t.select();navigator.clipboard.writeText(t.value);c.textContent='Copy ho gaya ✓';};}
+</script></body></html>
