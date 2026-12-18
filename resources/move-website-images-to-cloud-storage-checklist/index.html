@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="Ff87DKtPQsCeYcZV_4erQb7DS9Pn3wR8OsRSAquNFwc">
+<meta name="p:domain_verify" content="3df2cbe6a2afc340b8381aa35d4ff716">
+<title>Move Your Website's Images to Cloud Storage Without Breaking a Single URL — Checklist — Hamza Ali Basra</title>
+<meta name="description" content="The system behind DailyWallPix's storage move: keep every public image address exactly as it was, swap only what serves it, and prove the old route is really gone.">
+<link rel="canonical" href="https://hamzaalibasra.com/resources/move-website-images-to-cloud-storage-checklist/">
+<meta property="og:title" content="Move Your Website's Images to Cloud Storage Without Breaking a Single URL — Checklist — Hamza Ali Basra">
+<meta property="og:description" content="The system behind DailyWallPix's storage move: keep every public image address exactly as it was, swap only what serves it, and prove the old route is really gone.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hamza Ali Basra">
+<meta property="og:url" content="https://hamzaalibasra.com/resources/move-website-images-to-cloud-storage-checklist/">
+<meta property="og:image" content="https://hamzaalibasra.com/assets/hero-portrait.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@hamzaalibasra">
+<meta name="twitter:creator" content="@hamzaalibasra">
+<meta name="twitter:title" content="Move Your Website's Images to Cloud Storage Without Breaking a Single URL — Checklist — Hamza Ali Basra">
+<meta name="twitter:description" content="The system behind DailyWallPix's storage move: keep every public image address exactly as it was, swap only what serves it, and prove the old route is really gone.">
+<meta name="twitter:image" content="https://hamzaalibasra.com/assets/hero-portrait.jpg">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="icon" href="../../assets/favicon-96.png" sizes="96x96" type="image/png">
+<link rel="icon" href="../../assets/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css?v=20261115a">
+<script>document.documentElement.classList.add("js")</script>
+
+</head>
+<body>
+<div class="topbar">
+<div class="announce">
+  <a class="announce-in" href="../../insights/how-to-grow-a-free-online-tools-website/">
+    <span class="announce-tag">New Insight</span>
+    <span class="announce-title">How to Grow a Free Online Tools Website — The Long-Tail System Behind My 144 Tools</span>
+    <span class="announce-arrow">Read &rarr;</span>
+  </a>
+</div>
+<header class="site-header">
+  <div class="wrap head-in">
+    <a class="brand" href="../../index.html" aria-label="Hamza Ali Basra — home">
+      <img class="brand-logo" src="../../assets/logo-main.png" alt="Hamza Ali Basra" width="512" height="512">
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="Primary">
+      <a href="../../index.html">Home</a><a href="../../about.html">About</a><a href="../../ventures.html">Ventures</a><a href="../../insights/">Insights</a><a href="../../quotes/">Quotes</a><a href="../../guides/">Guides</a><a href="../../numbers/">Numbers</a><a href="../../resources/">Resources</a><a href="../../media.html">Media</a><a href="../../contact.html">Contact</a>
+      <a class="nav-cta" href="../../work-with-me.html">Work With Me</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mainNav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+</div>
+<main>
+
+<article class="wrap post">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span class="crumb-sep-join"><a href="../../resources/">Resources</a><span class="crumb-sep-join"><span aria-current="page">Move Your Website's Images to Cloud Storage Without Breaking a Single URL — Checklist</span></nav>
+  <p class="card-meta"><span class="chip chip-gold">Checklist · Infrastructure</span></p>
+  <h1>Move Your Website's Images to Cloud Storage Without Breaking a Single URL — Checklist</h1>
+  <p class="post-excerpt">The system behind DailyWallPix's storage move: keep every public image address exactly as it was, swap only what serves it, and prove the old route is really gone.</p>
+  <p>DailyWallPix publishes 8,763 wallpapers, and every one of them is an image file a visitor — or a search engine — may have saved, shared, or indexed by its address. When the library outgrew serving images through the website itself, the storage moved to dedicated cloud object storage. The rule for the whole move was simple: not one public image address changes. The same URLs that worked before the move serve the same images after it; only the machinery behind them is different. This checklist is how that move was made safely.</p>
+  <h2 class="check-head">Freeze the public addresses first</h2>
+<ul class="check-list"><li>List every image address pattern your site publishes — the folder, the naming rule, the file types. Those addresses are a promise to everyone who saved or indexed them.</li><li>Decide that the new storage answers at the old addresses. If visitors or search engines have to learn new URLs, the move is a migration with losses, not a storage swap.</li><li>Keep the storage provider's own hostname out of your public pages entirely. The day you change providers again, no page should need editing.</li><li>Count what you are moving before you move it — files and total size — so you can prove afterwards that everything arrived.</li></ul><h2 class="check-head">Copy, then compare, then switch</h2>
+<ul class="check-list"><li>Copy the full library to the new storage while the old route keeps serving. Never move the only copy of anything.</li><li>Verify the copy against the original: file count, sizes, and a sample of actual images opened at full size. A copy you have not looked at is a hope, not a backup.</li><li>Switch the serving route in one deliberate step, at a quiet hour, with the old route still ready to restore if the first checks fail.</li><li>Make the alternate hostnames behave too: the www version of an image address should land on the same image, not a dead end.</li></ul><h2 class="check-head">Prove it from the visitor's side</h2>
+<ul class="check-list"><li>Open real image addresses from the live site — old ones, shared ones, indexed ones — and confirm the image itself loads, at full quality, not a thumbnail or an error page wearing a success status.</li><li>Check the pages that embed the most images. A gallery page is where a broken route shows itself a hundred times at once.</li><li>Watch the request numbers after the switch. Traffic that used to pass through your website machinery should now be served by the storage directly — if the old counters keep climbing, something still routes the old way.</li><li>Revisit any access rules written for the old route. A block or allowance that made sense when images passed through the site may now be guarding an empty road — or missing the new one.</li></ul><h2 class="check-head">Remove the old route on purpose</h2>
+<ul class="check-list"><li>Once the new route is proven, delete the old serving rules instead of leaving them as a silent fallback. Two routes to the same image means nobody knows which one a visitor got.</li><li>Keep the switch reversible on paper: write down exactly what was changed and how to undo it, while the memory is fresh.</li><li>Update your own numbers page and notes the same day. The next person to touch the site — often you, months later — should not have to rediscover where the images live.</li><li>Never announce the move as a speed promise. The system promises the same addresses serving the same images from storage built for the job; visitors judge the result.</li></ul>
+  <div class="follow-band">
+    <p class="follow-title">Go deeper</p>
+    <p class="follow-copy">This checklist is the short version. The full
+    story — with the reasoning, the mistakes, and the numbers — is free
+    to read:</p>
+    <p style="margin-top:12px"><a class="btn btn-gold" href="../../../numbers/">See the public scoreboard — The Numbers</a></p>
+  </div>
+</article>
+
+<section class="band band-news reveal">
+  <div class="wrap news-in">
+    <div>
+      <p class="eyebrow">Daily Insights</p>
+      <h2 class="band-title">One honest idea, in your inbox.</h2>
+      <p class="band-copy">A short essay on mindset, business, and building a
+      name that lasts — written by Hamza, sent when there is something worth saying.</p>
+    </div>
+    <div class="news-cta">
+      <form class="news-form" method="post" action="https://formspree.io/f/mnppdrbn">
+        <label class="news-label" for="news-email">Get the Daily Insight by email</label>
+        <div class="news-row">
+          <input type="email" id="news-email" name="email" required
+                 placeholder="Your email address" autocomplete="email">
+          <button class="btn btn-gold" type="submit">Subscribe</button>
+        </div>
+      </form>
+      <p class="fine-print">No spam, no noise — ever. Prefer your mail app?
+      <a href="mailto:iamhamzaalibasra@gmail.com?subject=Subscribe%20to%20Daily%20Insights&body=Please%20subscribe%20me%20to%20Daily%20Insights.">Subscribe by email</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band band-cta reveal">
+  <div class="wrap cta-in">
+    <p class="eyebrow">Work With Hamza</p>
+    <h2 class="cta-title">Have a project, a stage,<br>or a story in mind?</h2>
+    <p class="band-copy">Business inquiries, partnerships, and media, speaking
+    &amp; writing invitations — one inbox, answered personally.</p>
+    <div class="cta-btns">
+      <a class="btn btn-gold" href="../../contact.html">Work With Hamza</a>
+      <a class="btn btn-ghost" href="mailto:iamhamzaalibasra@gmail.com">Email Me</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <img class="foot-logo" src="../../assets/logo-main.png" alt="Hamza Ali Basra logo" width="512" height="512">
+      <p class="foot-name">HAMZA ALI BASRA</p>
+      <p class="foot-tag">Entrepreneur</p>
+      <p class="foot-blurb">Building digital brands, honest content, and
+      ventures that last — one kept promise at a time.</p>
+      <div class="socials foot-socials"><a class="soc" href="https://www.facebook.com/hamzaalibasra" target="_blank" rel="noopener">Facebook</a><a class="soc" href="https://www.instagram.com/hamzaalibasra" target="_blank" rel="noopener">Instagram</a><a class="soc" href="https://x.com/hamzaalibasra" target="_blank" rel="noopener">X</a><a class="soc" href="https://www.tiktok.com/@hamzaalibasra" target="_blank" rel="noopener">TikTok</a></div>
+    </div>
+    <nav class="foot-col" aria-label="Explore">
+      <h4>Explore</h4>
+      <a href="../../index.html">Home</a><a href="../../about.html">About</a><a href="../../ventures.html">Ventures</a><a href="../../insights/">Insights</a><a href="../../quotes/">Quotes</a><a href="../../guides/">Guides</a><a href="../../numbers/">Numbers</a><a href="../../resources/">Resources</a><a href="../../media.html">Media</a><a href="../../contact.html">Contact</a>
+    </nav>
+    <nav class="foot-col" aria-label="Ventures">
+      <h4>Ventures</h4>
+      <a href="https://www.facebook.com/hamzaalibasra" target="_blank" rel="noopener">Hamza Ali Basra</a><a href="https://www.facebook.com/CEOLegacyOfficial" target="_blank" rel="noopener">CEO LEGACY</a><a href="https://grabaitool.com/" target="_blank" rel="noopener">Grab AI Tool</a><a href="https://toolpixi.com/" target="_blank" rel="noopener">ToolPixi</a><a href="https://mythpost.com/" target="_blank" rel="noopener">MythPost</a>
+    </nav>
+    <div class="foot-col">
+      <h4>Connect</h4>
+      <a href="mailto:iamhamzaalibasra@gmail.com">iamhamzaalibasra@gmail.com</a>
+      <a href="https://www.instagram.com/hamzaalibasra" target="_blank" rel="noopener">Instagram — @hamzaalibasra</a>
+      <a href="https://x.com/hamzaalibasra" target="_blank" rel="noopener">X — @hamzaalibasra</a>
+      <a href="https://www.tiktok.com/@hamzaalibasra" target="_blank" rel="noopener">TikTok — @hamzaalibasra</a>
+    </div>
+  </div>
+  <div class="wrap foot-fine">
+    <p>© 2026 Hamza Ali Basra · All rights reserved.</p>
+  </div>
+</footer>
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>
